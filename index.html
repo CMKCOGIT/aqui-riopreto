@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aqui é Rio Preto — Humor, fatos e informação de São José do Rio Preto</title>
+    <meta name="description" content="{{site.description}}" />
+    <meta name="theme-color" content="#1F60D6" />
+    <meta name="color-scheme" content="light" />
+    <link rel="canonical" href="{{site.url}}/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Aqui é Rio Preto" />
+    <meta property="og:title" content="Aqui é Rio Preto" />
+    <meta property="og:description" content="{{site.description}}" />
+    <meta property="og:url" content="{{site.url}}/" />
+    <meta property="og:image" content="{{site.url}}/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Capivara de óculos escuros, mascote do Aqui é Rio Preto, sobre fundo azul" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" as="font" href="/fonts/bricolage-display.woff2" type="font/woff2" crossorigin />
+    <link rel="preload" as="image" href="/brand/capivara.webp" type="image/webp" fetchpriority="high" />
+
+    <script>
+      // Progressive enhancement: só esconde/anima conteúdo quando o JS está ativo.
+      // Se o bundle não subir em 4s, o site volta para o modo estático (nada fica invisível).
+      (function (d) {
+        var h = d.documentElement;
+        h.classList.add('js');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var seen = false;
+        try { seen = sessionStorage.getItem('arp:intro') === '1'; } catch (e) {}
+        if (!reduce && !seen) h.classList.add('is-intro');
+        window.__arpFallback = setTimeout(function () {
+          h.classList.remove('js', 'is-intro');
+        }, 4000);
+      })(document);
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Aqui é Rio Preto",
+        "alternateName": "@aquieriopreto",
+        "url": "{{site.url}}/",
+        "logo": "{{site.url}}/brand/logo-512.png",
+        "description": "{{site.description}}",
+        "areaServed": { "@type": "City", "name": "São José do Rio Preto", "containedInPlace": "SP, Brasil" },
+        "sameAs": ["{{site.instagram}}"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "advertising",
+          "telephone": "+{{site.whatsapp.number}}",
+          "availableLanguage": "Portuguese"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- @include icons.html -->
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <!-- @include preloader.html -->
+    <!-- @include header.html -->
+    <!-- @include menu.html -->
+
+    <div class="page">
+      <main id="conteudo">
+        <div class="stack">
+          <!-- @include sections/hero.html -->
+          <!-- @include sections/marquee.html -->
+          <!-- @include sections/sobre.html -->
+        </div>
+        <!-- @include sections/conteudo.html -->
+        <!-- @include sections/anuncie.html -->
+        <!-- @include sections/processo.html -->
+        <!-- @include sections/instagram.html -->
+        <!-- @include sections/sugestoes.html -->
+        <!-- @include sections/faq.html -->
+        <!-- @include sections/cta.html -->
+      </main>
+    </div>
+
+    <!-- @include footer.html -->
+    <div class="grain" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

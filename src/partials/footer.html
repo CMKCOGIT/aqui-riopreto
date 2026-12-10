@@ -1,0 +1,47 @@
+<footer class="footer" aria-labelledby="footer-title">
+  <div class="footer__inner">
+    <div class="container footer__top">
+      <div class="footer__brand">
+        <img class="footer__logo" src="/brand/logo.webp" alt="" width="600" height="600" loading="lazy" />
+        <p id="footer-title" class="footer__tagline">Humor, fatos e informação de São José do Rio Preto. Do meme ao aviso que muda o seu dia.</p>
+      </div>
+      <nav class="footer__col" aria-label="Rodapé">
+        <p class="footer__label">Navegação</p>
+        <ul>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#o-que-rola">Conteúdo</a></li>
+          <li><a href="#anuncie">Anuncie</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#sugestoes">Sugestões</a></li>
+          <li><a href="#duvidas">Dúvidas</a></li>
+        </ul>
+      </nav>
+      <div class="footer__col">
+        <p class="footer__label">Fale com a gente</p>
+        <ul>
+          <li><a href="{{wa:Olá, Aqui é Rio Preto! Vim pelo site e quero anunciar.}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>{{site.whatsapp.display}}<small>Publicidade</small></a></li>
+          <li><a href="{{site.direct}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>Direct<small>Sugestões</small></a></li>
+          <li><a href="{{site.instagram}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>@{{site.handle}}</a></li>
+        </ul>
+      </div>
+      <a class="to-top" href="#inicio" aria-label="Voltar ao topo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+    </div>
+
+    <p class="footer__word display" aria-hidden="true" data-footer-word>
+      <span>Aqui <span class="ev">É</span></span> <span>Rio Pr<span class="ev">e</span>to</span>
+    </p>
+
+    <div class="container footer__legal">
+      <p>© {{year}} Aqui é Rio Preto. Todos os direitos reservados. · São José do Rio Preto, SP</p>
+      <p class="credit" data-credit>
+        Desenvolvido por
+        {{credit:open}}
+          <span class="credit__mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" /></svg>
+          </span>
+          <span class="credit__name">{{site.credit.name}}</span>
+        {{credit:close}}
+      </p>
+    </div>
+  </div>
+</footer>

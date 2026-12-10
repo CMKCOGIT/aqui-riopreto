@@ -1,0 +1,430 @@
+/* ================= Hero ================= */
+.stack {
+  position: relative;
+}
+
+.hero {
+  /* cabe na largura E na altura: o título nunca empurra o texto/CTAs para fora da 1ª dobra */
+  --hero-fs: min(calc((100vw - var(--gutter) * 2) / 3.24), calc((100svh - 20rem) / 1.8));
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  min-height: 100svh;
+  display: flex;
+  color: var(--cream);
+  background: var(--blue);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.hero__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(42% 38% at 78% 30%, rgb(255 255 255 / 0.16), transparent 70%),
+    radial-gradient(50% 50% at 8% 95%, rgb(8 26 64 / 0.55), transparent 70%),
+    radial-gradient(35% 30% at 20% 10%, rgb(236 149 80 / 0.16), transparent 70%);
+}
+.hero__grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.09;
+  background-image:
+    linear-gradient(to right, var(--cream) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--cream) 1px, transparent 1px);
+  background-size: calc((100vw - var(--gutter) * 2) / 12) calc((100vw - var(--gutter) * 2) / 12);
+  background-position: var(--gutter) 0;
+  mask-image: radial-gradient(80% 70% at 50% 40%, #000 30%, transparent 85%);
+}
+
+.hero__inner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 3vh, 2.5rem);
+  padding: calc(var(--header-h) + clamp(0.75rem, 2.5vh, 2rem)) var(--gutter) clamp(1.5rem, 4vh, 3rem);
+  transform-origin: 50% 30%;
+}
+
+.hero__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 1rem 0.35rem 0.35rem;
+  border-radius: 999px;
+  background: rgb(11 13 18 / 0.2);
+  box-shadow: inset 0 0 0 1px rgb(251 246 238 / 0.18);
+  font-size: var(--fs-xs);
+  transition: background-color 0.3s;
+}
+.profile-chip:hover {
+  background: rgb(11 13 18 / 0.35);
+}
+.profile-chip__avatar {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--cream);
+}
+.profile-chip__handle {
+  font-weight: 650;
+}
+.profile-chip__verified {
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.2rem;
+}
+.profile-chip__sep {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
+}
+.profile-chip__stat {
+  opacity: 0.85;
+}
+
+.weather {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: rgb(251 246 238 / 0.1);
+  box-shadow: inset 0 0 0 1px rgb(251 246 238 / 0.16);
+  font-size: var(--fs-xs);
+}
+.weather[hidden] {
+  display: none;
+}
+.weather__live {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ff5a4e;
+  box-shadow: 0 0 0 0 rgb(255 90 78 / 0.6);
+  animation: live 1.8s infinite;
+}
+@keyframes live {
+  70% { box-shadow: 0 0 0 7px rgb(255 90 78 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(255 90 78 / 0); }
+}
+.weather__label {
+  opacity: 0.8;
+}
+.weather__icon {
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--sand);
+}
+.weather__temp {
+  font-variant-numeric: tabular-nums;
+}
+.weather__note {
+  opacity: 0.8;
+}
+.weather__note:empty {
+  display: none;
+}
+.weather__note::before {
+  content: '· ';
+}
+
+/* --- Título --- */
+.hero__title {
+  font-size: var(--hero-fs);
+  /* "RIO PRETO" mede 3,2em (fonte com tamanho óptico fixo = largura previsível em qualquer tela) */
+  line-height: 0.86;
+  letter-spacing: -0.008em;
+  margin-block: auto 0;
+  /* respiro óptico: a primeira letra encosta na margem */
+  margin-left: -0.03em;
+}
+.hero__line {
+  display: flex;
+  align-items: flex-end;
+  gap: 0 0.17em;
+  white-space: nowrap;
+}
+.hero__line:first-child {
+  /* com espaço sobrando (telas largas), a capivara vai para a ponta direita */
+  justify-content: space-between;
+  align-items: center;
+}
+.hero__words {
+  display: inline-flex;
+  gap: 0 0.17em;
+}
+.hero__title .ev {
+  margin-left: 0.03em;
+}
+.hero__word {
+  display: inline-block;
+}
+.hero__word .char {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* --- Capivara no meio do título --- */
+.capy {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: 0 1 auto;
+  width: 1.1em;
+  min-width: 0.94em;
+  aspect-ratio: 1;
+  margin-right: 0.06em;
+  /* a capivara é maior que a linha, mas não pode aumentar a altura do título */
+  margin-block: -0.14em;
+}
+.capy__figure {
+  position: relative;
+  width: 74%;
+  z-index: 2;
+  will-change: transform;
+}
+.capy__img {
+  width: 100%;
+  filter: drop-shadow(0 0.04em 0.05em rgb(8 26 64 / 0.35));
+}
+.capy__glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask: url('/brand/lentes.png') center / 100% 100% no-repeat;
+  mask: url('/brand/lentes.png') center / 100% 100% no-repeat;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.9) 47%, rgb(255 255 255 / 0.15) 52%, transparent 60%);
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: screen;
+  animation: glint 5.5s var(--ease-in-out) 2.2s infinite;
+}
+@keyframes glint {
+  0%, 62% { background-position: 120% 0; }
+  82%, 100% { background-position: -40% 0; }
+}
+
+.capy__ring {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  max-width: none;
+  z-index: 1;
+  overflow: visible;
+  animation: spin 22s linear infinite;
+}
+.capy__ring text {
+  font-family: var(--ff-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  fill: var(--cream);
+  text-transform: uppercase;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.capy__waves {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.capy__waves i {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  border: 0.012em solid rgb(251 246 238 / 0.5);
+  opacity: 0;
+  animation: wave 4.5s var(--ease-out) infinite;
+}
+.capy__waves i:nth-child(2) { animation-delay: 1.5s; }
+.capy__waves i:nth-child(3) { animation-delay: 3s; }
+@keyframes wave {
+  0% { transform: scale(0.7); opacity: 0; }
+  15% { opacity: 0.6; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* --- Rodapé do hero --- */
+.hero__bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: end;
+  gap: 1.25rem 2.5rem;
+}
+.hero__lead {
+  max-width: 40ch;
+  font-size: var(--fs-l);
+  line-height: 1.4;
+  color: rgb(251 246 238 / 0.88);
+  text-wrap: pretty;
+}
+.hero__lead strong {
+  color: var(--cream);
+  font-weight: 700;
+}
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.scroll-cue {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.scroll-cue__track {
+  position: relative;
+  width: 1.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1.5px rgb(251 246 238 / 0.55);
+}
+.scroll-cue__dot {
+  position: absolute;
+  left: 50%;
+  top: 0.45rem;
+  width: 0.3rem;
+  height: 0.5rem;
+  margin-left: -0.15rem;
+  border-radius: 999px;
+  background: var(--cream);
+  animation: cue 2s var(--ease-in-out) infinite;
+}
+@keyframes cue {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { transform: translateY(1.1rem); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+@media (max-width: 1024px) {
+  .hero__bottom {
+    grid-template-columns: 1fr auto;
+  }
+  .hero__actions {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .scroll-cue {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    --hero-fs: calc((100vw - var(--gutter) * 2) / 3.24);
+  }
+  .hero__inner {
+    justify-content: flex-start;
+  }
+  .hero__title {
+    margin-block: auto 0.25rem;
+  }
+  .hero__bottom {
+    grid-template-columns: 1fr;
+  }
+  .scroll-cue {
+    display: none;
+  }
+  .hero__actions .btn {
+    flex: 1 1 100%;
+  }
+  .weather__label,
+  .weather__note {
+    display: none;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero {
+    --hero-fs: calc((100svh - 6rem) / 1.75);
+  }
+  .hero__bottom,
+  .hero__top .weather {
+    display: none;
+  }
+}
+
+/* ================= Faixas (ticker) ================= */
+.ticker {
+  position: relative;
+  z-index: 3;
+  height: clamp(7rem, 14vw, 11rem);
+  /* começa logo abaixo da dobra e sobe junto com a seção "Sobre" por cima do hero */
+  margin-block: 0 calc(clamp(7rem, 14vw, 11rem) / -2);
+  pointer-events: none;
+  overflow: hidden;
+  overflow: clip;
+}
+.ticker__band {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 50%;
+  padding-block: clamp(0.7rem, 1.4vw, 1.1rem);
+  overflow: hidden;
+}
+.ticker__band--front {
+  background: var(--caramel);
+  color: var(--ink);
+  rotate: -3deg;
+  translate: 0 -50%;
+  box-shadow: 0 1rem 2.5rem -1rem rgb(11 13 18 / 0.35);
+}
+.ticker__band--back {
+  background: var(--ink);
+  color: var(--cream);
+  rotate: 2.5deg;
+  translate: 0 -50%;
+}
+.ticker__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+}
+.ticker__item {
+  font-family: var(--ff-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+  line-height: 1;
+  white-space: nowrap;
+  padding-inline: clamp(0.9rem, 1.6vw, 1.5rem);
+}
+.ticker__band--back .ticker__item {
+  font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+  font-stretch: 85%;
+}
+.ticker__sep {
+  width: clamp(1rem, 2vw, 1.6rem);
+  height: clamp(1rem, 2vw, 1.6rem);
+  flex: none;
+}
+.ticker__band--front .ticker__sep { color: var(--blue); }
+.ticker__band--back .ticker__sep { color: var(--caramel); }

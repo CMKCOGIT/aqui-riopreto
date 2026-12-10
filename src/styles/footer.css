@@ -1,0 +1,180 @@
+/* ================= Footer (revelado por baixo da página) ================= */
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 0;
+  background: var(--ink);
+  color: var(--cream);
+}
+.footer__inner {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  overflow: hidden;
+  overflow: clip;
+}
+.footer__top {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)) auto;
+  gap: 2.5rem 3rem;
+}
+.footer__brand {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+.footer__logo {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+}
+.footer__tagline {
+  max-width: 30ch;
+  color: rgb(251 246 238 / 0.7);
+}
+.footer__label {
+  margin-bottom: 1.1rem;
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgb(251 246 238 / 0.5);
+}
+.footer__col ul {
+  display: grid;
+  gap: 0.6rem;
+}
+.footer__col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: rgb(251 246 238 / 0.85);
+  transition: color 0.25s, translate 0.35s var(--ease-out);
+}
+.footer__col a:hover {
+  color: var(--caramel);
+  translate: 4px 0;
+}
+.footer__col a .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.footer__col small {
+  font-size: var(--fs-2xs);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(251 246 238 / 0.08);
+  color: rgb(251 246 238 / 0.6);
+}
+.to-top {
+  display: grid;
+  place-items: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(251 246 238 / 0.3);
+  rotate: -45deg;
+  transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+.to-top .icon {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.to-top:hover {
+  background: var(--caramel);
+  color: var(--ink);
+  box-shadow: none;
+}
+
+.footer__word {
+  display: flex;
+  justify-content: center;
+  gap: 0.17em;
+  padding-inline: var(--gutter);
+  margin-top: clamp(3rem, 6vw, 5rem);
+  /* "AQUI É RIO PRETO" mede 5,25em */
+  font-size: calc((100vw - var(--gutter) * 2) / 5.4);
+  line-height: 0.8;
+  white-space: nowrap;
+  color: var(--blue);
+}
+.footer__word > span {
+  display: inline-block;
+}
+
+.footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+  padding-block: 1.75rem max(1.75rem, env(safe-area-inset-bottom));
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  border-top: 1px solid var(--line-light);
+  font-size: var(--fs-xs);
+  color: rgb(251 246 238 / 0.55);
+}
+
+.credit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.credit__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem 0.4rem 0.45rem;
+  border-radius: 999px;
+  color: var(--cream);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  box-shadow: inset 0 0 0 1px rgb(251 246 238 / 0.2);
+  transition: background-color 0.35s, color 0.35s, box-shadow 0.35s;
+}
+.credit__mark {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--ink);
+  transition: transform 0.8s var(--ease-back), background-color 0.35s;
+}
+.credit__mark svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+.credit__link:hover {
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: none;
+}
+.credit__link:hover .credit__mark {
+  transform: rotate(180deg);
+  background: var(--blue);
+  color: var(--cream);
+}
+
+@media (max-width: 900px) {
+  .footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+  .to-top {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+  }
+}
+@media (max-width: 520px) {
+  .footer__top {
+    grid-template-columns: 1fr;
+  }
+  .footer__legal {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

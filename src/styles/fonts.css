@@ -1,0 +1,13 @@
+/*
+ * Bricolage Grotesque (OFL 1.1) otimizada para este site: tamanho óptico fixado em 96 (corte "display"),
+ * pesos 600–800, larguras 75–100 e só glifos latinos. 131 KB → 65 KB.
+ * Gerada por scripts/build-display-font.sh — licença em /fonts/OFL-Bricolage-Grotesque.txt
+ */
+@font-face {
+  font-family: 'Bricolage Display';
+  src: url('/fonts/bricolage-display.woff2') format('woff2-variations'), url('/fonts/bricolage-display.woff2') format('woff2');
+  font-weight: 600 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}

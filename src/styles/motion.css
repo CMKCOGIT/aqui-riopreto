@@ -1,0 +1,27 @@
+/* Estados iniciais só quando o JS está ativo (evita conteúdo invisível sem JS). */
+.js [data-reveal='up'],
+.js [data-reveal='stagger'] > * {
+  opacity: 0;
+}
+.js [data-hero-fade] {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js [data-reveal='up'],
+  .js [data-reveal='stagger'] > *,
+  .js [data-hero-fade] {
+    opacity: 1;
+  }
+  .capy__waves,
+  .capy__glint {
+    display: none;
+  }
+}

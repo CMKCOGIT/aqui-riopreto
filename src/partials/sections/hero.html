@@ -1,0 +1,70 @@
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__glow"></span>
+    <span class="hero__grid"></span>
+  </div>
+
+  <div class="hero__inner" data-hero>
+    <div class="hero__top">
+      <a class="profile-chip" href="{{site.instagram}}" target="_blank" rel="noopener" data-hero-fade>
+        <img class="profile-chip__avatar" src="/brand/logo.webp" alt="" width="600" height="600" />
+        <span class="profile-chip__handle">@{{site.handle}}</span>
+        <svg class="profile-chip__verified" aria-label="Perfil verificado" role="img"><use href="#i-verified" /></svg>
+        <span class="profile-chip__sep" aria-hidden="true"></span>
+        <span class="profile-chip__stat"><strong>{{site.stats.followers}} mil</strong> seguidores</span>
+      </a>
+
+      <p class="weather" data-weather hidden data-hero-fade>
+        <span class="weather__live" aria-hidden="true"></span>
+        <span class="weather__label">Rio Preto agora</span>
+        <svg class="icon weather__icon" aria-hidden="true"><use href="#i-sun" data-weather-icon /></svg>
+        <strong class="weather__temp" data-weather-temp>--°</strong>
+        <span class="weather__note" data-weather-note></span>
+      </p>
+    </div>
+
+    <h1 class="hero__title display" id="hero-title" aria-label="Aqui é Rio Preto">
+      <span class="hero__line" aria-hidden="true">
+        <span class="hero__words">
+          <span class="hero__word" data-split-chars>Aqui</span>
+          <span class="hero__word" data-split-chars><span class="ev">É</span></span>
+        </span>
+        <span class="capy" data-capy>
+          <span class="capy__waves"><i></i><i></i><i></i></span>
+          <svg class="capy__ring" viewBox="0 0 200 200">
+            <defs><path id="capy-ring-path" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" /></defs>
+            <text><textPath href="#capy-ring-path" textLength="526">AQUI É RIO PRETO ✺ {{site.stats.followers}} MIL SEGUIDORES ✺ HUMOR ✺ FATOS ✺ INFORMAÇÃO ✺</textPath></text>
+          </svg>
+          <span class="capy__figure">
+            <img class="capy__img" src="/brand/capivara.webp" alt="" width="398" height="475" fetchpriority="high" />
+            <span class="capy__glint"></span>
+          </span>
+        </span>
+      </span>
+      <span class="hero__line" aria-hidden="true">
+        <span class="hero__word" data-split-chars>Rio</span>
+        <span class="hero__word" data-split-chars>Pr<span class="ev">e</span>to</span>
+      </span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="hero__lead" data-hero-fade>
+        Aqui você vai encontrar <strong>de tudo</strong>: humor, fatos e informação, do jeitinho que Rio Preto fala.
+      </p>
+      <div class="hero__actions" data-hero-fade>
+        <a class="btn btn--caramel" href="{{wa:Olá, Aqui é Rio Preto! Vim pelo site e quero anunciar.}}" target="_blank" rel="noopener" data-magnetic>
+          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
+          <span>Anuncie com a gente</span>
+        </a>
+        <a class="btn btn--line-light" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>
+          <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
+          <span>Seguir no Instagram</span>
+        </a>
+      </div>
+      <a class="scroll-cue" href="#sobre" aria-label="Rolar para a próxima seção" data-hero-fade>
+        <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
+        <span class="scroll-cue__label">Role</span>
+      </a>
+    </div>
+  </div>
+</section>
