@@ -6,10 +6,15 @@
  * O texto da matéria vai junto em <script id="post-data"> e o navegador só desenha.
  * Fica 60 s no cache da Vercel (edição aparece em até 1 min).
  */
-const SITE = 'https://www.aquieriopreto.com.br';
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const env = (...names: string[]) => names.map((n) => process.env[n]?.trim()).find(Boolean) ?? '';
+/** Endereço público: SITE_URL → domínio de produção da Vercel → padrão. */
+const SITE = (
+  env('SITE_URL') ||
+  (env('VERCEL_PROJECT_PRODUCTION_URL') ? `https://${env('VERCEL_PROJECT_PRODUCTION_URL')}` : '') ||
+  'https://www.aquieriopreto.com.br'
+).replace(/\/+$/, '');
 const auth = (key: string): Record<string, string> => (key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key });
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
