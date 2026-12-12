@@ -20,7 +20,7 @@ const setMeta = (sel: string, attr: string, value: string) => {
 };
 
 function applyMeta(post: Post) {
-  const url = `${site.url}${articleUrl(post.slug)}`;
+  const url = `${location.origin}${articleUrl(post.slug)}`;
   const desc = post.subtitle || post.excerpt || site.description;
   document.title = `${post.title} — Aqui é Rio Preto`;
   setMeta('meta[name="description"]', 'content', desc);

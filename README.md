@@ -135,6 +135,7 @@ O traço vertical do **E** ganha um corte em V lateral. Não existe fonte gratui
 | `IG_ACCESS_TOKEN` | para seguidores automáticos | Token do Instagram (ver abaixo). Só precisa na primeira vez |
 | `CRON_SECRET` | para seguidores automáticos | Qualquer texto longo e aleatório. Protege a renovação semanal do token |
 | `OPEN_METEO_API_KEY` | não | Só se contratarem o plano comercial do Open-Meteo |
+| `SITE_URL` | não | Endereço público do site (ex.: `https://www.aquieriopreto.com.br`). Sem ela, o site usa o domínio de produção que a própria Vercel informa (`VERCEL_PROJECT_PRODUCTION_URL`, com "Automatically expose System Environment Variables" ligado) |
 
 Também valem os nomes `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY`. **Depois de criar ou mudar variáveis, faça um novo deploy**: a URL e a chave pública entram no site na hora do build. O build recusa de propósito uma chave secreta no lugar da pública.
 
@@ -167,7 +168,7 @@ O token vale 60 dias; a função `api/cron/instagram-refresh` renova toda segund
 
 Na Vercel o `vercel.json` já cuida de tudo: build `npm run build`, saída `dist`, funções em `api/`, endereços das matérias, sitemap, cron e cabeçalhos de segurança. Em outra hospedagem as páginas funcionam, mas a prévia de compartilhamento das matérias, o sitemap dinâmico e as funções dependem de equivalentes.
 
-Se o domínio final não for `www.aquieriopreto.com.br`, troque em `src/config.ts` (`url`) e `public/robots.txt`.
+O endereço usado em canonical, imagem de compartilhamento, JSON-LD, sitemap e robots.txt vem da Vercel (domínio de produção do projeto) ou de `SITE_URL`. Ao trocar de domínio, basta marcar o novo como principal na Vercel e fazer um novo deploy.
 
 ## Testes
 

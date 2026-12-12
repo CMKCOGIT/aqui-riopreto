@@ -2,10 +2,15 @@
  * /sitemap.xml  →  (rewrite no vercel.json)  →  GET /api/sitemap
  * Páginas fixas + todas as matérias publicadas. Cache de 10 min na Vercel.
  */
-const SITE = 'https://www.aquieriopreto.com.br';
 const PAGES = ['/', '/acontece/', '/sobre/', '/conteudo/', '/anuncie/', '/como-funciona/', '/sugestoes/'];
 
 const env = (...names: string[]) => names.map((n) => process.env[n]?.trim()).find(Boolean) ?? '';
+/** Endereço público: SITE_URL → domínio de produção da Vercel → padrão. */
+const SITE = (
+  env('SITE_URL') ||
+  (env('VERCEL_PROJECT_PRODUCTION_URL') ? `https://${env('VERCEL_PROJECT_PRODUCTION_URL')}` : '') ||
+  'https://www.aquieriopreto.com.br'
+).replace(/\/+$/, '');
 const auth = (key: string): Record<string, string> => (key.startsWith('eyJ') ? { apikey: key, Authorization: `Bearer ${key}` } : { apikey: key });
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 

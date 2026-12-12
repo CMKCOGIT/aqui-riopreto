@@ -23,8 +23,9 @@ export const pages = {
 } as const;
 
 /** Lê um caminho "a.b.c" dentro do objeto de config. */
+let siteUrl: string = site.url;
 const lookup = (path: string): unknown =>
-  path.split('.').reduce<unknown>((acc, key) => (acc as Record<string, unknown> | undefined)?.[key], { site });
+  path.split('.').reduce<unknown>((acc, key) => (acc as Record<string, unknown> | undefined)?.[key], { site: { ...site, url: siteUrl } });
 
 const escapeAttr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -110,7 +111,9 @@ function vercelEmulation(): Plugin {
     (load: (file: string) => Promise<Record<string, unknown>>, mode: 'dev' | 'preview') =>
     async (req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
       // rewrites do vercel.json que não são de matéria
-      if ((req.url ?? '').split('?')[0] === '/sitemap.xml') req.url = '/api/sitemap';
+      const bare = (req.url ?? '').split('?')[0];
+      if (bare === '/sitemap.xml') req.url = '/api/sitemap';
+      if (bare === '/robots.txt') req.url = '/api/robots';
       const url = req.url ?? '/';
       try {
         if (url.startsWith('/api/')) {
@@ -158,6 +161,13 @@ function vercelEmulation(): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = { ...loadEnv(mode, root, ''), ...process.env };
+  // Endereço público do site (canonical, og:image, JSON-LD). Ordem: SITE_URL manual →
+  // domínio de produção que a Vercel informa → src/config.ts.
+  siteUrl = (
+    env.SITE_URL ||
+    (env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${env.VERCEL_PROJECT_PRODUCTION_URL}` : '') ||
+    site.url
+  ).replace(/\/+$/, '');
   // Aceita os nomes manuais (VITE_*) ou os criados pela integração Supabase ↔ Vercel.
   // Só a URL e a chave pública vão para o navegador — nunca a chave secreta.
   const supabaseUrl = env.VITE_SUPABASE_URL || env.SUPABASE_URL || env.NEXT_PUBLIC_SUPABASE_URL || '';
