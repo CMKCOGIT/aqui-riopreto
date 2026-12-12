@@ -7,7 +7,7 @@ export function initAnchors(scroller: Scroller, closeMenu: () => Promise<void>) 
     if (!link) return;
     const hash = link.getAttribute('href');
     if (!hash || hash === '#') return;
-    const target = hash === '#inicio' ? 0 : document.querySelector<HTMLElement>(hash);
+    const target = hash === '#topo' ? 0 : document.querySelector<HTMLElement>(hash);
     if (target === null) return;
     e.preventDefault();
     await closeMenu();

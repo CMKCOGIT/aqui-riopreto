@@ -1,4 +1,4 @@
-<section class="hero" id="inicio" aria-labelledby="hero-title">
+<section class="hero" id="topo" aria-labelledby="hero-title">
   <div class="hero__bg" aria-hidden="true">
     <span class="hero__glow"></span>
     <span class="hero__grid"></span>
@@ -7,11 +7,11 @@
   <div class="hero__inner" data-hero>
     <div class="hero__top">
       <a class="profile-chip" href="{{site.instagram}}" target="_blank" rel="noopener" data-hero-fade>
-        <img class="profile-chip__avatar" src="/brand/logo.webp" alt="" width="600" height="600" />
+        <img class="profile-chip__avatar" src="/brand/logo.webp" alt="" width="512" height="512" />
         <span class="profile-chip__handle">@{{site.handle}}</span>
         <svg class="profile-chip__verified" aria-label="Perfil verificado" role="img"><use href="#i-verified" /></svg>
         <span class="profile-chip__sep" aria-hidden="true"></span>
-        <span class="profile-chip__stat"><strong>{{site.stats.followers}} mil</strong> seguidores</span>
+        <span class="profile-chip__stat"><strong><span data-followers>{{site.stats.followers}}</span> mil</strong> seguidores</span>
       </a>
 
       <p class="weather" data-weather hidden data-hero-fade>
@@ -33,10 +33,10 @@
           <span class="capy__waves"><i></i><i></i><i></i></span>
           <svg class="capy__ring" viewBox="0 0 200 200">
             <defs><path id="capy-ring-path" d="M100 100m-84 0a84 84 0 1 1 168 0a84 84 0 1 1-168 0" /></defs>
-            <text><textPath href="#capy-ring-path" textLength="526">AQUI É RIO PRETO ✺ {{site.stats.followers}} MIL SEGUIDORES ✺ HUMOR ✺ FATOS ✺ INFORMAÇÃO ✺</textPath></text>
+            <text><textPath href="#capy-ring-path" textLength="526">AQUI É RIO PRETO ✺ <tspan data-followers>{{site.stats.followers}}</tspan> MIL SEGUIDORES ✺ HUMOR ✺ FATOS ✺ INFORMAÇÃO ✺</textPath></text>
           </svg>
           <span class="capy__figure">
-            <img class="capy__img" src="/brand/capivara.webp" alt="" width="398" height="475" fetchpriority="high" />
+            <img class="capy__img" src="/brand/capivara.webp" alt="" width="720" height="835" fetchpriority="high" />
             <span class="capy__glint"></span>
           </span>
         </span>
@@ -49,21 +49,22 @@
 
     <div class="hero__bottom">
       <p class="hero__lead" data-hero-fade>
-        Aqui você vai encontrar <strong>de tudo</strong>: humor, fatos e informação, do jeitinho que Rio Preto fala.
+        <strong>Humor, fatos e informação</strong> do jeitinho que Rio Preto fala.
       </p>
       <div class="hero__actions" data-hero-fade>
-        <a class="btn btn--caramel" href="{{wa:Olá, Aqui é Rio Preto! Vim pelo site e quero anunciar.}}" target="_blank" rel="noopener" data-magnetic>
+        <a class="btn btn--sm btn--caramel" href="{{wa:Olá, Aqui é Rio Preto! Vim pelo site e quero anunciar.}}" target="_blank" rel="noopener" data-magnetic>
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>
           <span>Anuncie com a gente</span>
         </a>
-        <a class="btn btn--line-light" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>
+        <a class="btn btn--sm btn--line-light" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>
           <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
-          <span>Seguir no Instagram</span>
+          <span>Seguir</span>
         </a>
       </div>
-      <a class="scroll-cue" href="#sobre" aria-label="Rolar para a próxima seção" data-hero-fade>
-        <span class="scroll-cue__track"><span class="scroll-cue__dot"></span></span>
-        <span class="scroll-cue__label">Role</span>
+      <a class="hook" href="#agora" data-hero-fade>
+        <span class="live-dot" aria-hidden="true"></span>
+        <span class="hook__text">Acontecendo agora</span>
+        <span class="hook__arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow" /></svg></span>
       </a>
     </div>
   </div>

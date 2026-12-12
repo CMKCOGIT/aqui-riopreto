@@ -1,0 +1,31 @@
+<section class="agora panel panel--cream" id="agora" aria-labelledby="agora-title" data-agora>
+  <div class="container">
+    <header class="agora__head">
+      <p class="agora__kicker"><span class="live-dot" aria-hidden="true"></span>Acontecendo agora</p>
+      <h2 class="agora__title display" id="agora-title">O que rola em Rio Pr<span class="ev">e</span>to hoje</h2>
+      <a class="agora__all" href="/acontece/">Ver tudo <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+    </header>
+
+    <div class="agora__chips" data-news-chips hidden></div>
+
+    <div class="news" data-news data-news-limit="7" data-news-layout="home" aria-live="polite" aria-busy="true">
+      <div class="news__grid news__grid--home">
+        <div class="ncard ncard--lead ncard--skeleton"><span></span><span></span><span></span></div>
+        <div class="ncard ncard--skeleton"><span></span><span></span></div>
+        <div class="ncard ncard--skeleton"><span></span><span></span></div>
+        <div class="ncard ncard--skeleton"><span></span><span></span></div>
+      </div>
+    </div>
+
+    <div class="agora__foot">
+      <a class="btn btn--ink" href="/acontece/" data-magnetic>
+        <span>Ver todas as notícias</span>
+        <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </a>
+      <a class="btn btn--line-dark" href="{{site.direct}}" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-send" /></svg>
+        <span>Mandar uma pauta</span>
+      </a>
+    </div>
+  </div>
+</section>

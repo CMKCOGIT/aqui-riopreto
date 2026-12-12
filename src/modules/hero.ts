@@ -1,7 +1,7 @@
 import { $, $$, gsap, finePointer } from './gsap';
 
 /** Quebra o texto em .char, preservando os spans .ev (o E da marca vira um "char"). */
-function splitChars(el: HTMLElement): HTMLElement[] {
+export function splitChars(el: HTMLElement): HTMLElement[] {
   const out: HTMLElement[] = [];
   const walk = (node: Node) => {
     Array.from(node.childNodes).forEach((child) => {
@@ -32,13 +32,13 @@ function splitChars(el: HTMLElement): HTMLElement[] {
 }
 
 export function prepareHero(animate: boolean) {
-  const words = $$('[data-split-chars]');
+  const words = $$('.hero [data-split-chars]');
   const chars = words.flatMap(splitChars);
   const evs = $$('.hero__title .ev');
   const capy = $('[data-capy]');
   const figure = $('.capy__figure');
   const ring = $('.capy__ring');
-  const fades = $$('[data-hero-fade]');
+  const fades = $$('.hero [data-hero-fade]');
 
   if (!animate) {
     gsap.set(fades, { opacity: 1 });

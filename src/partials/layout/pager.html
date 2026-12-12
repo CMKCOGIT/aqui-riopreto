@@ -1,0 +1,23 @@
+<nav class="pager panel panel--{{$tone}}" aria-label="Navegação entre páginas" data-pager>
+  <div class="container pager__inner">
+    <a class="pager__next" href="{{$next}}" data-pager-next>
+      <span class="pager__label">Próxima página <b>{{$nextn}}</b></span>
+      <span class="pager__word display" data-pager-word>{{$nextlabel}}</span>
+      <span class="pager__go" aria-hidden="true"><svg class="icon"><use href="#i-arrow" /></svg></span>
+    </a>
+    <div class="pager__foot">
+      <a class="pager__prev" href="{{$prev}}">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+        <span><small>Voltar para</small> {{$prevlabel}}</span>
+      </a>
+      <ol class="pager__dots" aria-label="Páginas do site">
+        <li><a href="/acontece/" data-nav="acontece" aria-label="01 Acontece"></a></li>
+        <li><a href="/sobre/" data-nav="sobre" aria-label="02 Sobre"></a></li>
+        <li><a href="/conteudo/" data-nav="conteudo" aria-label="03 Conteúdo"></a></li>
+        <li><a href="/anuncie/" data-nav="anuncie" aria-label="04 Anuncie"></a></li>
+        <li><a href="/como-funciona/" data-nav="como-funciona" aria-label="05 Como funciona"></a></li>
+        <li><a href="/sugestoes/" data-nav="sugestoes" aria-label="06 Sugestões"></a></li>
+      </ol>
+    </div>
+  </div>
+</nav>

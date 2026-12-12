@@ -23,8 +23,36 @@ const mood = (t: number) => {
   return 'frio raro, aproveita';
 };
 
+const withTimeout = async (url: string, ms = 5000) => {
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), ms);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    return res.ok ? ((await res.json()) as { current?: Current }) : null;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+};
+
+/** 1º: nossa função /api/clima (cache de 15 min na Vercel; a chave opcional fica no servidor). */
+const fromProxy = async () => (await withTimeout('/api/clima', 4000))?.current ?? null;
+
+/** Plano B: Open-Meteo direto do navegador (gratuito, sem chave). */
+const fromOpenMeteo = async () => {
+  const url = new URL('https://api.open-meteo.com/v1/forecast');
+  url.search = new URLSearchParams({
+    latitude: String(site.city.lat),
+    longitude: String(site.city.lon),
+    current: 'temperature_2m,weather_code,is_day',
+    timezone: site.city.tz,
+  }).toString();
+  return (await withTimeout(url.toString()))?.current ?? null;
+};
+
 /**
- * Temperatura ao vivo de Rio Preto (Open-Meteo, sem chave).
+ * Temperatura ao vivo de Rio Preto (Open-Meteo).
  * Falhou ou demorou? O selo simplesmente não aparece.
  */
 export async function initWeather() {
@@ -40,28 +68,13 @@ export async function initWeather() {
   }
 
   if (!data) {
-    const ctrl = new AbortController();
-    const timer = window.setTimeout(() => ctrl.abort(), 5000);
-    try {
-      const url = new URL('https://api.open-meteo.com/v1/forecast');
-      url.search = new URLSearchParams({
-        latitude: String(site.city.lat),
-        longitude: String(site.city.lon),
-        current: 'temperature_2m,weather_code,is_day',
-        timezone: site.city.tz,
-      }).toString();
-      const res = await fetch(url, { signal: ctrl.signal });
-      if (!res.ok) return;
-      data = ((await res.json()) as { current: Current }).current;
+    data = (await fromProxy()) ?? (await fromOpenMeteo());
+    if (data) {
       try {
         sessionStorage.setItem(CACHE_KEY, JSON.stringify({ at: Date.now(), data }));
       } catch {
         /* ok */
       }
-    } catch {
-      return;
-    } finally {
-      window.clearTimeout(timer);
     }
   }
   if (!data || typeof data.temperature_2m !== 'number') return;

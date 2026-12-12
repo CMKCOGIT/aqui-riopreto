@@ -1,11 +1,20 @@
-<section class="insta panel panel--ink" data-stack id="instagram" aria-labelledby="insta-title">
+<section class="insta panel panel--ink" id="instagram" aria-labelledby="insta-title">
   <div class="container insta__grid">
     <div class="insta__copy">
       <p class="eyebrow eyebrow--light"><svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg> No Instagram</p>
-      <h2 class="h2 display" id="insta-title" data-reveal="lines">{{site.stats.followers}} mil pessoas já seguem. Falta você.</h2>
+      <h2 class="insta__title display" id="insta-title">
+        <span class="insta__big"><span data-count="{{site.stats.followers}}" data-count-followers>{{site.stats.followers}}</span><small>mil</small></span>
+        <span class="insta__line" data-reveal="lines">pessoas já seguem.</span>
+        <span class="insta__line insta__line--accent" data-reveal="lines">Falta você.</span>
+      </h2>
       <p class="insta__text" data-reveal="up">
         É lá que tudo acontece primeiro: o flagra, o meme, a indicação e o aviso que você precisa saber antes de sair de casa.
       </p>
+      <ul class="insta__facts" data-reveal="stagger">
+        <li><strong><span data-posts>{{site.stats.posts}}</span> mil+</strong><span>publicações</span></li>
+        <li><strong>Todo dia</strong><span>conteúdo novo</span></li>
+        <li><strong>Verificado</strong><span>perfil oficial</span></li>
+      </ul>
       <div class="insta__actions" data-reveal="up">
         <a class="btn btn--ig" href="{{site.instagram}}" target="_blank" rel="noopener" data-magnetic>
           <svg class="icon" aria-hidden="true"><use href="#i-instagram" /></svg>
@@ -27,12 +36,14 @@
               <div class="ig__topbar">
                 <strong>{{site.handle}}</strong><svg class="ig__verified"><use href="#i-verified" /></svg>
               </div>
+              <p class="ig__toast" data-phone-toast><img src="/brand/logo.webp" alt="" width="512" height="512" loading="lazy" /><span>Você começou a seguir <b>{{site.handle}}</b></span></p>
+              <span class="ig__hearts" data-phone-hearts><i></i><i></i><i></i><i></i><i></i><i></i></span>
               <div class="ig__scroll" data-phone-feed>
                 <div class="ig__head">
-                  <span class="ig__avatar"><img src="/brand/logo.webp" alt="" width="600" height="600" loading="lazy" /></span>
+                  <span class="ig__avatar"><img src="/brand/logo.webp" alt="" width="512" height="512" loading="lazy" /></span>
                   <ul class="ig__stats">
-                    <li><strong>{{site.stats.posts}} mil</strong><span>posts</span></li>
-                    <li><strong>{{site.stats.followers}} mil</strong><span>seguidores</span></li>
+                    <li><strong><span data-posts>{{site.stats.posts}}</span> mil</strong><span>posts</span></li>
+                    <li><strong><span data-followers>{{site.stats.followers}}</span> mil</strong><span>seguidores</span></li>
                     <li><strong>2.023</strong><span>seguindo</span></li>
                   </ul>
                 </div>
@@ -42,9 +53,9 @@
                   <p>Rio Preto</p>
                   <p>Sugestões</p>
                   <p>Publicidades {{site.whatsapp.display}}</p>
-                  <p class="ig__link">www.aquieriopreto.com.br</p>
+                  <p class="ig__link">aquieriopreto.com.br</p>
                 </div>
-                <div class="ig__btns"><span class="ig__btn ig__btn--follow">Seguir</span><span class="ig__btn">Mensagem</span></div>
+                <div class="ig__btns"><span class="ig__btn ig__btn--follow" data-phone-follow><span class="ig__follow-a">Seguir</span><span class="ig__follow-b">Seguindo</span></span><span class="ig__btn">Mensagem</span></div>
                 <ul class="ig__highlights">
                   <li><span><svg><use href="#i-pin" /></svg></span>Indicações</li>
                   <li><span><svg><use href="#i-party" /></svg></span>Festas Juninas</li>
@@ -53,8 +64,8 @@
                   <li><span><svg><use href="#i-paw" /></svg></span>Zoológico</li>
                 </ul>
                 <div class="ig__tabs"><span class="is-active"></span><span></span><span></span></div>
-                <ul class="ig__feed">
-                  <li class="tile tile--brand"><img src="/brand/capivara.webp" alt="" width="398" height="475" loading="lazy" /><b>Aqui é<br />Rio Preto</b></li>
+                <ul class="ig__feed" data-phone-tiles>
+                  <li class="tile tile--brand"><img src="/brand/capivara-360.webp" alt="" width="360" height="417" loading="lazy" /><b>Aqui é<br />Rio Preto</b></li>
                   <li class="tile tile--sunset"><b>Previsão do tempo</b></li>
                   <li class="tile tile--night"><b>Flagra do dia</b></li>
                   <li class="tile tile--food"><b>Indicação da semana</b></li>

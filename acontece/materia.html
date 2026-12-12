@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- @include layout/head.html title="Acontece — Aqui é Rio Preto" description="Notícias de São José do Rio Preto pelo Aqui é Rio Preto." path="/acontece/" robots="index, follow" ogtype="article" -->
+    <!--ssr:head--><!--/ssr:head-->
+  </head>
+  <body data-page="materia">
+    <!-- @include layout/top.html -->
+
+    <div class="page">
+      <main id="conteudo">
+        <article class="article" data-article aria-labelledby="article-title">
+          <header class="article__head" id="topo">
+            <div class="hero__bg" aria-hidden="true"><span class="hero__glow"></span><span class="hero__grid"></span></div>
+            <div class="container article__head-inner">
+              <nav class="crumbs" aria-label="Você está em">
+                <a href="/">Início</a>
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+                <a href="/acontece/">Acontece</a>
+                <svg class="icon" aria-hidden="true" data-article-cat-sep hidden><use href="#i-arrow" /></svg>
+                <a href="/acontece/" data-article-cat hidden></a>
+              </nav>
+              <p class="article__tags">
+                <span class="tag tag--urgent" data-article-urgent hidden><span class="live-dot" aria-hidden="true"></span>Agora</span>
+              </p>
+              <h1 class="article__title" id="article-title" data-article-title><!--ssr:title-->Carregando matéria…<!--/ssr:title--></h1>
+              <p class="article__subtitle" data-article-subtitle><!--ssr:subtitle--><!--/ssr:subtitle--></p>
+              <div class="article__meta-row">
+                <p class="article__meta" data-article-meta></p>
+                <div class="share" data-share hidden>
+                  <span class="share__label">Compartilhar</span>
+                  <a class="share__btn share__btn--wa" data-share-wa target="_blank" rel="noopener" aria-label="Compartilhar no WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a>
+                  <a class="share__btn" data-share-fb target="_blank" rel="noopener" aria-label="Compartilhar no Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook" /></svg></a>
+                  <a class="share__btn" data-share-x target="_blank" rel="noopener" aria-label="Compartilhar no X"><svg class="icon" aria-hidden="true"><use href="#i-x" /></svg></a>
+                  <button class="share__btn" type="button" data-share-copy aria-label="Copiar link"><svg class="icon" aria-hidden="true"><use href="#i-link" /></svg></button>
+                  <button class="share__btn share__btn--native" type="button" data-share-native aria-label="Compartilhar" hidden><svg class="icon" aria-hidden="true"><use href="#i-share" /></svg></button>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <div class="article__sheet">
+            <figure class="article__cover" data-article-cover hidden>
+              <img alt="" data-article-cover-img />
+              <figcaption data-article-cover-cap></figcaption>
+            </figure>
+            <div class="article__body prose" data-article-body>
+              <div class="ncard--skeleton article__skeleton"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="article__state" data-article-state hidden></div>
+            <footer class="article__foot" data-article-foot hidden>
+              <a class="btn btn--line-dark" href="/acontece/"><svg class="icon btn__back" aria-hidden="true"><use href="#i-arrow" /></svg><span>Todas as notícias</span></a>
+              <a class="btn btn--ink" href="{{site.direct}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-send" /></svg><span>Sabe mais? Manda no Direct</span></a>
+            </footer>
+          </div>
+        </article>
+
+        <section class="related panel panel--ink" aria-labelledby="related-title" data-related hidden>
+          <div class="container">
+            <header class="agora__head">
+              <p class="agora__kicker"><span class="live-dot" aria-hidden="true"></span>Acontece</p>
+              <h2 class="agora__title display" id="related-title">Continue lendo</h2>
+              <a class="agora__all" href="/acontece/">Ver tudo <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+            </header>
+            <div class="news" data-news data-news-layout="related" data-news-limit="4" data-news-defer></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script id="post-data" type="application/json"><!--ssr:data-->null<!--/ssr:data--></script>
+    <!-- @include layout/bottom.html -->
+  </body>
+</html>

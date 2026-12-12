@@ -1,0 +1,49 @@
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>{{$title}}</title>
+<meta name="description" content="{{$description}}" />
+<meta name="theme-color" content="#1F60D6" />
+<meta name="color-scheme" content="light" />
+<meta name="robots" content="{{$robots}}" />
+<link rel="canonical" href="{{site.url}}{{$path}}" data-canonical />
+
+<meta property="og:type" content="{{$ogtype}}" />
+<meta property="og:locale" content="pt_BR" />
+<meta property="og:site_name" content="Aqui é Rio Preto" />
+<meta property="og:title" content="{{$title}}" data-og="title" />
+<meta property="og:description" content="{{$description}}" data-og="description" />
+<meta property="og:url" content="{{site.url}}{{$path}}" data-og="url" />
+<meta property="og:image" content="{{site.url}}/og.jpg" data-og="image" />
+<meta property="og:image:alt" content="Capivara de óculos escuros, mascote do Aqui é Rio Preto, sobre fundo azul" data-og="image:alt" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+<link rel="icon" type="image/png" sizes="48x48" href="/icons/favicon-48.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="preload" as="font" href="/fonts/bricolage-display.woff2" type="font/woff2" crossorigin />
+{{supabase:preconnect}}
+
+<script>
+  // Progressive enhancement: só esconde/anima conteúdo quando o JS está ativo.
+  // Se o bundle não subir em 4s, o site volta para o modo estático (nada fica invisível).
+  (function (d) {
+    var h = d.documentElement;
+    h.classList.add('js');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var seen = false;
+    try { seen = sessionStorage.getItem('arp:intro') === '1'; } catch (e) {}
+    if ('{{$intro}}' === '1' && !reduce && !seen) h.classList.add('is-intro');
+    try {
+      var alert = JSON.parse(sessionStorage.getItem('arp:alert') || 'null');
+      if (alert && alert.slug && sessionStorage.getItem('arp:alert-off') !== alert.slug) h.classList.add('has-alert');
+    } catch (e) {}
+    window.__arpFallback = setTimeout(function () {
+      h.classList.remove('js', 'is-intro');
+    }, 4000);
+  })(document);
+</script>
+<script type="speculationrules">
+  { "prefetch": [{ "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": ["/painel/*", "/api/*"] } }] }, "eagerness": "moderate" }] }
+</script>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- @include layout/head.html title="Acontece: notícias de Rio Preto agora — Aqui é Rio Preto" description="O que está acontecendo em São José do Rio Preto agora: cidade, trânsito, clima, eventos e indicações, pelo Aqui é Rio Preto." path="/acontece/" robots="index, follow" ogtype="website" -->
+  </head>
+  <body data-page="acontece">
+    <!-- @include layout/top.html -->
+
+    <div class="page">
+      <main id="conteudo">
+        <div class="stack">
+          <!-- @include layout/page-hero.html n="01" word="Acontece" crumb="Acontece" lead="O que está rolando em Rio Preto, agora." -->
+
+          <section class="feed panel panel--cream" aria-labelledby="feed-title">
+            <div class="container">
+              <h2 class="visually-hidden" id="feed-title">Notícias</h2>
+              <div class="feed__tools">
+                <form class="search" role="search" data-feed-search>
+                  <svg class="icon" aria-hidden="true"><use href="#i-search" /></svg>
+                  <label class="visually-hidden" for="feed-q">Buscar notícias</label>
+                  <input id="feed-q" type="search" name="q" placeholder="Buscar notícia, lugar, assunto…" enterkeyhint="search" autocomplete="off" maxlength="80" />
+                  <button class="search__clear" type="button" aria-label="Limpar busca" data-feed-clear hidden><svg class="icon" aria-hidden="true"><use href="#i-close" /></svg></button>
+                </form>
+                <div class="chips chips--feed" data-news-chips role="group" aria-label="Filtrar por categoria" hidden></div>
+              </div>
+              <p class="feed__status" data-feed-status aria-live="polite"></p>
+
+              <div class="news" data-news data-news-layout="list" data-news-limit="13" data-news-paged aria-busy="true">
+                <div class="news__grid news__grid--list">
+                  <div class="ncard ncard--lead ncard--skeleton"><span></span><span></span><span></span></div>
+                  <div class="ncard ncard--skeleton"><span></span><span></span></div>
+                  <div class="ncard ncard--skeleton"><span></span><span></span></div>
+                  <div class="ncard ncard--skeleton"><span></span><span></span></div>
+                </div>
+              </div>
+              <div class="feed__more">
+                <button class="btn btn--ink" type="button" data-news-more hidden>
+                  <span>Carregar mais notícias</span>
+                  <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow-down" /></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- @include layout/pager.html tone="ink" next="/sobre/" nextn="02" nextlabel="Sobre" prev="/" prevlabel="Início" -->
+      </main>
+    </div>
+
+    <!-- @include layout/bottom.html -->
+  </body>
+</html>

@@ -1,0 +1,19 @@
+<section class="phero" id="topo" aria-labelledby="page-title">
+  <div class="hero__bg" aria-hidden="true">
+    <span class="hero__glow"></span>
+    <span class="hero__grid"></span>
+  </div>
+  <div class="phero__inner container" data-phero>
+    <nav class="crumbs" aria-label="Você está em" data-hero-fade>
+      <a href="/">Início</a>
+      <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+      <span aria-current="page">{{$crumb}}</span>
+    </nav>
+    <p class="phero__n" aria-hidden="true" data-hero-fade><span>{{$n}}</span> / 06</p>
+    <h1 class="phero__title display" id="page-title">
+      <span class="phero__word" data-split-chars>{{$word}}</span>
+    </h1>
+    <p class="phero__lead" data-hero-fade>{{$lead}}</p>
+  </div>
+  <img class="phero__capy" src="/brand/capivara.webp" alt="" width="720" height="835" data-phero-capy />
+</section>

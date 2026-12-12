@@ -1,12 +1,12 @@
-<section class="ads panel panel--cream" data-stack id="anuncie" aria-labelledby="ads-title">
+<section class="ads panel panel--cream" data-stack id="formatos" aria-labelledby="ads-title">
   <div class="container">
     <header class="section-head section-head--split">
       <div>
-        <p class="eyebrow"><span class="eyebrow__n">03</span> Publicidade</p>
+        <p class="eyebrow"><span class="eyebrow__n">04</span> Publicidade</p>
         <h2 class="h2 display" id="ads-title" data-reveal="lines">Sua marca no feed de quem vive Rio Preto.</h2>
       </div>
       <p class="section-head__aside" data-reveal="up">
-        São {{site.stats.followers}} mil pessoas acompanhando o que acontece na cidade. A gente coloca o seu negócio nessa
+        São <span data-followers>{{site.stats.followers}}</span> mil pessoas acompanhando o que acontece na cidade. A gente coloca o seu negócio nessa
         conversa, com a linguagem de Rio Preto e o formato certo para o seu objetivo.
       </p>
     </header>
@@ -54,7 +54,8 @@
       <form class="briefing__form" data-briefing-form novalidate>
         <div class="briefing__intro">
           <p class="briefing__kicker"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg> Monte seu pedido</p>
-          <h3 class="briefing__title display">Leva 20 segundos. A mensagem vai prontinha pro nosso WhatsApp.</h3>
+          <h3 class="briefing__title display">Responda o que quiser. A mensagem vai prontinha pro nosso WhatsApp.</h3>
+          <p class="briefing__progress" aria-hidden="true"><span data-briefing-progress>1</span> de 6 respondidas</p>
         </div>
 
         <fieldset class="briefing__group">
@@ -64,13 +65,18 @@
             <label class="chip"><input type="radio" name="goal" value="uma promoção" /><span>Promoção</span></label>
             <label class="chip"><input type="radio" name="goal" value="um evento" /><span>Evento</span></label>
             <label class="chip"><input type="radio" name="goal" value="uma inauguração" /><span>Inauguração</span></label>
+            <label class="chip"><input type="radio" name="goal" value="um lançamento" /><span>Lançamento</span></label>
             <label class="chip"><input type="radio" name="goal" value="vagas de emprego" /><span>Vagas de emprego</span></label>
-            <label class="chip"><input type="radio" name="goal" value="outra coisa" /><span>Outro</span></label>
+            <label class="chip"><input type="radio" name="goal" value="outro" data-other /><span>Outro</span></label>
           </div>
+          <label class="field field--other" data-other-for="goal" hidden>
+            <span class="field__label">Conta pra gente o que é</span>
+            <input type="text" name="goal_other" maxlength="80" placeholder="Ex.: a reabertura da minha loja" />
+          </label>
         </fieldset>
 
         <fieldset class="briefing__group">
-          <legend><span>2</span> Quais formatos te interessam?</legend>
+          <legend><span>2</span> Quais formatos te interessam? <small>(pode marcar vários)</small></legend>
           <div class="chips">
             <label class="chip chip--check"><input type="checkbox" name="format" value="post no feed" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Feed</span></label>
             <label class="chip chip--check"><input type="checkbox" name="format" value="Reels" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Reels</span></label>
@@ -78,36 +84,99 @@
             <label class="chip chip--check"><input type="checkbox" name="format" value="combo" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Combo</span></label>
             <label class="chip chip--check"><input type="checkbox" name="format" value="cobertura de evento" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Cobertura</span></label>
             <label class="chip chip--check"><input type="checkbox" name="format" value="parceria fixa" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Parceria fixa</span></label>
+            <label class="chip chip--check"><input type="checkbox" name="format" value="sugestão de vocês" /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Me sugiram</span></label>
+            <label class="chip chip--check"><input type="checkbox" name="format" value="outro" data-other /><span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg>Outro</span></label>
+          </div>
+          <label class="field field--other" data-other-for="format" hidden>
+            <span class="field__label">Qual formato?</span>
+            <input type="text" name="format_other" maxlength="80" placeholder="Ex.: sorteio no perfil" />
+          </label>
+        </fieldset>
+
+        <fieldset class="briefing__group">
+          <legend><span>3</span> Para quando?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="when" value="esta semana" /><span>Esta semana</span></label>
+            <label class="chip"><input type="radio" name="when" value="nas próximas 2 semanas" /><span>Próximas 2 semanas</span></label>
+            <label class="chip"><input type="radio" name="when" value="este mês" /><span>Este mês</span></label>
+            <label class="chip"><input type="radio" name="when" value="data" data-other /><span>Data específica</span></label>
+            <label class="chip"><input type="radio" name="when" value="" checked /><span>Ainda sem data</span></label>
+          </div>
+          <label class="field field--other field--date" data-other-for="when" hidden>
+            <span class="field__label">Qual data?</span>
+            <input type="date" name="when_date" />
+          </label>
+        </fieldset>
+
+        <fieldset class="briefing__group">
+          <legend><span>4</span> Já tem material pronto?</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="material" value="tenho fotos e vídeos prontos" /><span>Sim, tenho fotos/vídeos</span></label>
+            <label class="chip"><input type="radio" name="material" value="preciso que vocês produzam o conteúdo" /><span>Preciso que vocês produzam</span></label>
+            <label class="chip"><input type="radio" name="material" value="" checked /><span>Ainda não sei</span></label>
           </div>
         </fieldset>
 
         <fieldset class="briefing__group briefing__group--fields">
-          <legend><span>3</span> Quem está chamando? <small>(opcional)</small></legend>
+          <legend><span>5</span> Qual é o seu ramo?</legend>
+          <div class="fields">
+            <label class="field field--select">
+              <span class="field__label">Segmento</span>
+              <select name="segment">
+                <option value="">Escolha uma opção</option>
+                <option>Alimentação e bares</option>
+                <option>Moda e acessórios</option>
+                <option>Saúde, beleza e bem-estar</option>
+                <option>Serviços</option>
+                <option>Imóveis e construção</option>
+                <option>Automotivo</option>
+                <option>Educação</option>
+                <option>Eventos e entretenimento</option>
+                <option>Varejo e comércio</option>
+                <option>Poder público e causas</option>
+                <option value="outro">Outro</option>
+              </select>
+            </label>
+            <label class="field field--other" data-other-for="segment" hidden>
+              <span class="field__label">Qual ramo?</span>
+              <input type="text" name="segment_other" maxlength="60" placeholder="Ex.: pet shop" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="briefing__group briefing__group--fields">
+          <legend><span>6</span> Quem está chamando? <small>(opcional)</small></legend>
           <div class="fields">
             <label class="field"><span class="field__label">Seu nome</span><input type="text" name="name" autocomplete="name" maxlength="60" placeholder="Ex.: Ana" /></label>
             <label class="field"><span class="field__label">Empresa / negócio</span><input type="text" name="company" autocomplete="organization" maxlength="80" placeholder="Ex.: Doceria da Ana" /></label>
+            <label class="field field--wide field--at"><span class="field__label">Instagram do negócio</span><span class="field__at" aria-hidden="true">@</span><input type="text" name="instagram" maxlength="40" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="doceriadaana" /></label>
           </div>
         </fieldset>
       </form>
 
-      <div class="briefing__preview" aria-live="polite">
+      <div class="briefing__preview">
         <div class="wa">
           <div class="wa__bar">
-            <img class="wa__avatar" src="/brand/logo.webp" alt="" width="600" height="600" loading="lazy" />
+            <img class="wa__avatar" src="/brand/logo.webp" alt="" width="512" height="512" loading="lazy" />
             <div class="wa__who"><strong>Aqui é Rio Preto</strong><span>Publicidade · {{site.whatsapp.display}}</span></div>
             <svg class="wa__logo" aria-hidden="true"><use href="#i-whatsapp" /></svg>
           </div>
           <div class="wa__chat">
             <p class="wa__day">Hoje</p>
             <div class="wa__bubble">
-              <p data-briefing-text>Olá, Aqui é Rio Preto!
+              <label class="visually-hidden" for="briefing-message">Mensagem que será enviada no WhatsApp (você pode editar)</label>
+              <textarea class="wa__input" id="briefing-message" rows="6" maxlength="1200" data-briefing-text>Olá, Aqui é Rio Preto!
 
 Vim pelo site e quero divulgar meu negócio.
 
-Pode me passar as opções e os valores?</p>
+Pode me passar as opções e os valores?</textarea>
               <span class="wa__meta"><span data-briefing-time>agora</span><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
             </div>
           </div>
+        </div>
+        <div class="briefing__edit">
+          <p class="briefing__edit-hint" data-briefing-hint><svg class="icon" aria-hidden="true"><use href="#i-edit" /></svg> Toque na mensagem para editar do seu jeito.</p>
+          <button class="briefing__reset" type="button" data-briefing-reset hidden>Restaurar texto automático</button>
         </div>
         <a class="btn btn--wa btn--block" data-briefing-send href="{{wa:Olá, Aqui é Rio Preto! Vim pelo site e quero divulgar meu negócio. Pode me passar as opções e os valores?}}" target="_blank" rel="noopener" data-magnetic>
           <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg>

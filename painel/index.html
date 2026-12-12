@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Painel da redação — Aqui é Rio Preto</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="same-origin" />
+    <meta name="theme-color" content="#1F60D6" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    {{supabase:preconnect}}
+  </head>
+  <body class="painel">
+    <!-- @include icons.html -->
+    <div id="painel">
+      <p class="ploading" style="padding: 2rem">Carregando o painel…</p>
+    </div>
+    <noscript><p style="padding: 2rem">O painel precisa de JavaScript ligado.</p></noscript>
+    <script type="module" src="/src/painel/main.ts"></script>
+  </body>
+</html>

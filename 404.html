@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- @include layout/head.html title="Página não encontrada — Aqui é Rio Preto" description="Essa página não existe (ou a capivara levou embora)." path="/404" robots="noindex" ogtype="website" -->
+  </head>
+  <body data-page="404">
+    <!-- @include layout/top.html -->
+    <div class="page">
+      <main id="conteudo">
+        <div class="stack">
+          <!-- @include layout/page-hero.html n="404" word="Ops!" crumb="Página não encontrada" lead="Essa página não existe, ou a capivara levou embora." -->
+          <section class="lost panel panel--cream" aria-labelledby="lost-title">
+            <div class="container lost__inner">
+              <h2 class="h2 display" id="lost-title">Bora voltar pra cidade?</h2>
+              <div class="lost__actions">
+                <a class="btn btn--ink" href="/"><span>Página inicial</span><svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn--line-dark" href="/acontece/"><span class="live-dot" aria-hidden="true"></span><span>Ver o que está acontecendo</span></a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+    <!-- @include layout/bottom.html -->
+  </body>
+</html>
